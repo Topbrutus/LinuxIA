@@ -1,1 +1,28 @@
-Y29uc3QgaWQgPSBuID0+IHsKIGlmICghTnVtYmVyLmlzSW50ZWdlcihuKSB8fCBuPDEgfHwgbj4xMCkgdGhyb3cgbmV3IFJhbmdlRXJyb3IoJ1NvdXJpcyAxIMOgIDEwJyk7CiByZXR1cm4gJ1AnK1N0cmluZyhuKS5wYWRTdGFydCgyLCcwJyk7Cn07CmNvbnN0IGNvdWxldXIgPSBjID0+IHsKIGlmICh0eXBlb2YgYyE9PSdzdHJpbmcnfHwhL14jWzAtOWEtZl17Nn0kL2kudGVzdChjKSl0aHJvdyBuZXcgVHlwZUVycm9yKCdDb3VsZXVyIFJWQiBpbnZhbGlkZScpOwogcmV0dXJuIGMudG9Mb3dlckNhc2UoKTsKfTsKZXhwb3J0IGZ1bmN0aW9uIHByb2ZpbFBpbmNlYXV4KGRlZmF1dHM9QXJyYXkoMTApLmZpbGwoJyMxNzJhNDMnKSl7CiBpZiAoIUFycmF5LmlzQXJyYXkoZGVmYXV0cyl8fGRlZmF1dHMubGVuZ3RoIT09MTApdGhyb3cgbmV3IFR5cGVFcnJvcignRGl4IHBpbmNlYXV4IHJlcXVpcycpOwogY29uc3QgcGFsZXR0ZT1kZWZhdXRzLm1hcChjb3VsZXVyKTsKIHJldHVybiBPYmplY3QuZnJlZXplKHsKICBhdHRyaWJ1ZXIobixjKXtpZChuKTtwYWxldHRlW24tMV09Y291bGV1cihjKTtyZXR1cm4gdGhpcy5saXJlKG4pO30sCiAgbGlyZShuKXtyZXR1cm4ge2lkOmlkKG4pLHBvaW50ZXVyOm4sY2xhdmllcjpuLGNvbG9yOnBhbGV0dGVbbi0xXX07fSwKICB0ZXh0ZShuLGZlbmV0cmUsY2libGUsdGV4dGUpe2lkKG4pO3JldHVybntmZW5ldHJlLGNpYmxlLHBvaW50ZXVyOm4sY2xhdmllcjpuLG9wOidjb2xsZXInLHRleHRlfTt9LAogIGxvdChlY3Jhbixwb3NpdGlvbnMpewogICBpZighTnVtYmVyLmlzSW50ZWdlcihlY3Jhbil8fGVjcmFuPDF8fGVjcmFuPjE4KXRocm93IG5ldyBSYW5nZUVycm9yKCdNb25pdGV1ciBpbnZhbGlkZScpOwogICBpZiAoIUFycmF5LmlzQXJyYXkocG9zaXRpb25zKXx8cG9zaXRpb25zLmxlbmd0aCE9PTEwKXRocm93IG5ldyBUeXBlRXJyb3IoJ0RpeCBwb3NpdGlvbnMgcmVxdWlzZXMnKTsKICAgY29uc3QgdnVzPW5ldyBTZXQoKTsKICAgcmV0dXJuIHBvc2l0aW9ucy5tYXAocD0+ewogICAgaWYoIXAgfHwgIS9eUCg/OjBbMS05XXwxMCkkLy50ZXN0KHAuaWQpfHx2dXMuaGFzKHAuaWQpKSB0aHJvdyBuZXcgVHlwZUVycm9yKCdJZGVudGlmaWFudCBkZSBzb3VyaXMgaW52YWxpZGUnKTsKICAgIHZ1cy5hZGQocC5pZCk7CiAgICBjb25zdCB7aWQseCx5LHoscHJlc3NlZH09cDsKICAgIHJldHVybiB7aWQseCx5LHoscHJlc3NlZCxjb2xvcjpwYWxldHRlW051bWJlcihpZC5zbGljZSgxKSktMV19OwogICB9KTsKICB9CiB9KTsKfQo=
+const id = n => {
+ if (!Number.isInteger(n) || n<1 || n>10) throw new RangeError('Souris 1 à 10');
+ return 'P'+String(n).padStart(2,'0');
+};
+const couleur = c => {
+ if (typeof c!=='string'||!/^#[0-9a-f]{6}$/i.test(c))throw new TypeError('Couleur RVB invalide');
+ return c.toLowerCase();
+};
+export function profilPinceaux(defauts=Array(10).fill('#172a43')){
+ if (!Array.isArray(defauts)||defauts.length!==10)throw new TypeError('Dix pinceaux requis');
+ const palette=defauts.map(couleur);
+ return Object.freeze({
+  attribuer(n,c){id(n);palette[n-1]=couleur(c);return this.lire(n);},
+  lire(n){return {id:id(n),pointeur:n,clavier:n,color:palette[n-1]};},
+  texte(n,fenetre,cible,texte){id(n);return{fenetre,cible,pointeur:n,clavier:n,op:'coller',texte};},
+  lot(ecran,positions){
+   if(!Number.isInteger(ecran)||ecran<1||ecran>18)throw new RangeError('Moniteur invalide');
+   if (!Array.isArray(positions)||positions.length!==10)throw new TypeError('Dix positions requises');
+   const vus=new Set();
+   return positions.map(p=>{
+    if(!p || !/^P(?:0[1-9]|10)$/.test(p.id)||vus.has(p.id)) throw new TypeError('Identifiant de souris invalide');
+    vus.add(p.id);
+    const {id,x,y,z,pressed}=p;
+    return {id,x,y,z,pressed,color:palette[Number(id.slice(1))-1]};
+   });
+  }
+ });
+}
