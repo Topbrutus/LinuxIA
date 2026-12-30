@@ -1,1 +1,55 @@
-Y29uc3QgY2xhbXA9bj0+TWF0aC5taW4oMSxNYXRoLm1heCgwLG4pKTsKZXhwb3J0IGNvbnN0IGRpeD0oKT0+QXJyYXkuZnJvbSh7bGVuZ3RoOjEwfSwoXyxpKT0+KHtpZDonUCcrU3RyaW5nKGkrMSkucGFkU3RhcnQoMiwnMCcpLHg6LjUseTouNSx6OjAscHJlc3NlZDpmYWxzZX0pKTsKZXhwb3J0IGZ1bmN0aW9uIHBvbnQoe3Bvc3QsYXR0ZW5kcmU9bXM9Pm5ldyBQcm9taXNlKHI9PnNldFRpbWVvdXQocixtcykpLHNpbGVuY2U9KCk9Pnt9LCBmZW5ldHJlUmVwbGk9KCk9Pm51bGwsZWNyYW5Jbml0aWFsPW51bGx9KSB7CiBsZXQgYWN0aXZlPWZhbHNlLGVjcmFuPWVjcmFuSW5pdGlhbCwgZnJhbWU9ZGl4KCksIG1vdmVzPVtdLHNlbmRpbmc9ZmFsc2UsbGFzdD0wOwogY29uc3QgY2FkcmVzPW5ldyBNYXAoKTsKIGFzeW5jIGZ1bmN0aW9uIGRyYWluKCl7CiAgaWYoc2VuZGluZylyZXR1cm47CiAgc2VuZGluZz10cnVlOwogIHRyeXsKICAgd2hpbGUoYWN0aXZlJiZtb3Zlcy5sZW5ndGgpewogICAgYXdhaXQgYXR0ZW5kcmUoTWF0aC5tYXgoMCw0NS0oRGF0ZS5ub3coKS1sYXN0KSkpOwogICAgaWYoIWFjdGl2ZXx8IW1vdmVzLmxlbmd0aClicmVhazsKICAgIGNvbnN0IGpvYj1tb3Zlcy5zaGlmdCgpO2xhc3Q9RGF0ZS5ub3coKTsKICAgIGF3YWl0IHBvc3QoJ3h5eicse2VjcmFuOmpvYi5lY3Jhbixwb2ludGVyczpqb2IucG9pbnRlcnN9KTsKICAgfQogIH1jYXRjaChlKXthY3RpdmU9ZmFsc2U7bW92ZXM9W107Y2FkcmVzLmNsZWFyKCk7ZWNyYW49ZWNyYW5Jbml0aWFsO2ZyYW1lPWRpeCgpO3NpbGVuY2UoZS5tZXNzYWdlKX0KICBmaW5hbGx5e3NlbmRpbmc9ZmFsc2V9CiB9CiBmdW5jdGlvbiBxdWV1ZShlZGdlKXsKICBjb25zdCBqPXtlY3Jhbixwb2ludGVyczpmcmFtZS5tYXAocD0+KHsuLi5wfSkpLGVkZ2V9OwogIGlmKCFlZGdlJiZtb3Zlcy5sZW5ndGgmJiFtb3Zlcy5hdCgtMSkuZWRnZSYmbW92ZXMuYXQoLTEpLmVjcmFuPT09ZWNyYW4pbW92ZXNbbW92ZXMubGVuZ3RoLTFdPWo7CiAgZWxzZSBtb3Zlcy5wdXNoKGopOwogIHZvaWQgZHJhaW4oKTsKIH0KIHJldHVybiB7CiAgYXN5bmMgcHJlbmRyZSgpe3RyeXthd2FpdCBwb3N0KCdwcmVuZHJlJyl9Y2F0Y2goZSl7CiAgICBpZihlLm1lc3NhZ2UhPT0nUFJJU0VfSU5ESVNQT05JQkxFJyl0aHJvdyBlOwogICAgY29uc3QgZmVuZXRyZT1mZW5ldHJlUmVwbGkoKTsKICAgIGlmKCFOdW1iZXIuaXNJbnRlZ2VyKGZlbmV0cmUpfHxmZW5ldHJlPDB8fGZlbmV0cmU+OCl0aHJvdyBlOwogICAgYXdhaXQgcG9zdCgnaW5zcGVjdCcse2ZlbmV0cmUsb2Zmc2V0OjB9KTsKICAgfWFjdGl2ZT10cnVlO30sCiAgdmlzZShlKXtpZighTnVtYmVyLmlzSW50ZWdlcihlKXx8ZTwxfHxlPjE4fHxlPT09ZWNyYW4pcmV0dXJuOwogICAgaWYoZnJhbWUuc29tZShwPT5wLnByZXNzZWQpKXtmcmFtZT1mcmFtZS5tYXAocD0+KHsuLi5wLHByZXNzZWQ6ZmFsc2V9KSk7cXVldWUodHJ1ZSk7fQogICAgaWYoZWNyYW4hPT1udWxsKWNhZHJlcy5zZXQoZWNyYW4sZnJhbWUpOwogICAgZWNyYW49ZTsKICAgIGZyYW1lPWNhZHJlcy5nZXQoZSk/P2RpeCgpOwogIH0sCiAgcG9pbnRldXIoaSx4LHkseixwcmVzc2VkLGVkZ2U9ZmFsc2UsY29sb3Ipe2lmKCFhY3RpdmV8fGVjcmFuPT09bnVsbHx8IU51bWJlci5pc0ludGVnZXIoaSl8fGk8MHx8aT45fHwhW3gseSx6XS5ldmVyeShOdW1iZXIuaXNGaW5pdGUpKXJldHVybiBmYWxzZTsKICAgIGNvbnN0IGF2YW50PWZyYW1lW2ldOwogICAgY29uc3QgYXByZXM9ey4uLmF2YW50LHg6Y2xhbXAoeCkseTpjbGFtcCh5KSx6Ok1hdGgubWF4KC0xLE1hdGgubWluKDEseikpLHByZXNzZWQ6ISFwcmVzc2VkfTsKICAgIGlmKHR5cGVvZiBjb2xvcj09PSJzdHJpbmciJiYvXiNbMC05YS1mXXs2fSQvaS50ZXN0KGNvbG9yKSlhcHJlcy5jb2xvcj1jb2xvcjsKICAgIC8vIFVuIHJlbMOiY2hlbWVudCBzdXIgcGxhY2UgbmUgY3LDqWUgcGFzIGRlIGRldXhpw6htZSBhcHB1aS4KICAgIGlmKCFlZGdlJiZhcHJlcy5wcmVzc2VkJiZhdmFudC5wcmVzc2VkJiZhdmFudC54PT09YXByZXMueCYmYXZhbnQueT09PWFwcmVzLnkmJgogICAgICAgYXZhbnQuej09PWFwcmVzLnomJmF2YW50LmNvbG9yPT09YXByZXMuY29sb3IpcmV0dXJuIHRydWU7CiAgICBmcmFtZVtpXT1hcHJlcztxdWV1ZShlZGdlKTtyZXR1cm4gdHJ1ZTt9LAogIGxvdCh2YWx1ZXMpe2lmKCFhY3RpdmV8fGVjcmFuPT09bnVsbHx8IUFycmF5LmlzQXJyYXkodmFsdWVzKXx8dmFsdWVzLmxlbmd0aCE9PTEwfHx2YWx1ZXMuc29tZSgocCxpKT0+IXB8fHAuaWQhPT1mcmFtZVtpXS5pZHx8IVtwLngscC55LHAuel0uZXZlcnkoTnVtYmVyLmlzRmluaXRlKXx8dHlwZW9mIHAucHJlc3NlZCE9PSdib29sZWFuJykpcmV0dXJuIGZhbHNlOwogICAgZnJhbWU9dmFsdWVzLm1hcChwPT4oey4uLnAseDpjbGFtcChwLngpLHk6Y2xhbXAocC55KSx6Ok1hdGgubWF4KC0xLE1hdGgubWluKDEscC56KSl9KSk7cXVldWUodHJ1ZSk7cmV0dXJuIHRydWU7fSwKICBhcnJldGVyKCl7YWN0aXZlPWZhbHNlO21vdmVzPVtdO2NhZHJlcy5jbGVhcigpO2VjcmFuPWVjcmFuSW5pdGlhbDtmcmFtZT1kaXgoKTt9LAogIGNvdXBlcigpe2lmKCFhY3RpdmV8fGVjcmFuPT09bnVsbClyZXR1cm47bW92ZXM9W107ZnJhbWU9ZnJhbWUubWFwKHA9Pih7Li4ucCxwcmVzc2VkOmZhbHNlfSkpO3F1ZXVlKHRydWUpO30KIH07Cn0KZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHBvc3RQcm90ZWdlKG9wLGRvbm5lZXMpewogY29uc3Qgcj1hd2FpdCBmZXRjaCgnL2F0ZWxpZXIvcGlsb3Rlcicse21ldGhvZDonUE9TVCcsaGVhZGVyczp7J0NvbnRlbnQtVHlwZSc6J2FwcGxpY2F0aW9uL2pzb24nfSxjcmVkZW50aWFsczonc2FtZS1vcmlnaW4nLGJvZHk6SlNPTi5zdHJpbmdpZnkoe29wLGRvbm5lZXN9KX0pOwogY29uc3Qgaj1hd2FpdCByLmpzb24oKTtpZighci5va3x8IWoub2spdGhyb3cgRXJyb3Ioai5lcnJldXJ8fCdDT01NQU5ERV9SRUZVU0VFJyk7cmV0dXJuIGo7Cn0K
+const clamp=n=>Math.min(1,Math.max(0,n));
+export const dix=()=>Array.from({length:10},(_,i)=>({id:'P'+String(i+1).padStart(2,'0'),x:.5,y:.5,z:0,pressed:false}));
+export function pont({post,attendre=ms=>new Promise(r=>setTimeout(r,ms)),silence=()=>{}, fenetreRepli=()=>null,ecranInitial=null}) {
+ let active=false,ecran=ecranInitial, frame=dix(), moves=[],sending=false,last=0;
+ const cadres=new Map();
+ async function drain(){
+  if(sending)return;
+  sending=true;
+  try{
+   while(active&&moves.length){
+    await attendre(Math.max(0,45-(Date.now()-last)));
+    if(!active||!moves.length)break;
+    const job=moves.shift();last=Date.now();
+    await post('xyz',{ecran:job.ecran,pointers:job.pointers});
+   }
+  }catch(e){active=false;moves=[];cadres.clear();ecran=ecranInitial;frame=dix();silence(e.message)}
+  finally{sending=false}
+ }
+ function queue(edge){
+  const j={ecran,pointers:frame.map(p=>({...p})),edge};
+  if(!edge&&moves.length&&!moves.at(-1).edge&&moves.at(-1).ecran===ecran)moves[moves.length-1]=j;
+  else moves.push(j);
+  void drain();
+ }
+ return {
+  async prendre(){try{await post('prendre')}catch(e){
+    if(e.message!=='PRISE_INDISPONIBLE')throw e;
+    const fenetre=fenetreRepli();
+    if(!Number.isInteger(fenetre)||fenetre<0||fenetre>8)throw e;
+    await post('inspect',{fenetre,offset:0});
+   }active=true;},
+  vise(e){if(!Number.isInteger(e)||e<1||e>18||e===ecran)return;
+    if(frame.some(p=>p.pressed)){frame=frame.map(p=>({...p,pressed:false}));queue(true);}
+    if(ecran!==null)cadres.set(ecran,frame);
+    ecran=e;
+    frame=cadres.get(e)??dix();
+  },
+  pointeur(i,x,y,z,pressed,edge=false,color){if(!active||ecran===null||!Number.isInteger(i)||i<0||i>9||![x,y,z].every(Number.isFinite))return false;
+    const avant=frame[i];
+    const apres={...avant,x:clamp(x),y:clamp(y),z:Math.max(-1,Math.min(1,z)),pressed:!!pressed};
+    if(typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color))apres.color=color;
+    // Un relâchement sur place ne crée pas de deuxième appui.
+    if(!edge&&apres.pressed&&avant.pressed&&avant.x===apres.x&&avant.y===apres.y&&
+       avant.z===apres.z&&avant.color===apres.color)return true;
+    frame[i]=apres;queue(edge);return true;},
+  lot(values){if(!active||ecran===null||!Array.isArray(values)||values.length!==10||values.some((p,i)=>!p||p.id!==frame[i].id||![p.x,p.y,p.z].every(Number.isFinite)||typeof p.pressed!=='boolean'))return false;
+    frame=values.map(p=>({...p,x:clamp(p.x),y:clamp(p.y),z:Math.max(-1,Math.min(1,p.z))}));queue(true);return true;},
+  arreter(){active=false;moves=[];cadres.clear();ecran=ecranInitial;frame=dix();},
+  couper(){if(!active||ecran===null)return;moves=[];frame=frame.map(p=>({...p,pressed:false}));queue(true);}
+ };
+}
+export async function postProtege(op,donnees){
+ const r=await fetch('/atelier/piloter',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({op,donnees})});
+ const j=await r.json();if(!r.ok||!j.ok)throw Error(j.erreur||'COMMANDE_REFUSEE');return j;
+}
