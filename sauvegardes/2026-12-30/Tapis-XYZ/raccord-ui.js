@@ -213,11 +213,11 @@ function montrerRepere(ecran,p){
  clearTimeout(expiration);expiration=setTimeout(effacerRepere,1200);
 }
 function ecranCourant(){
- const m=zone()?.innerText?.match(/Moniteur\\s*(\\d{1,2})\\b/i);
+ const m=zone()?.innerText?.match(/Moniteur\s*(\d{1,2})\b/i);
  const n=Number(m?.[1]);return n>=1&&n<=18?n:null;
 }
 function numeroImage(img){
- const m=img?.alt?.match(/^(?:Flux en direct du moniteur (\\d{1,2})|Moniteur (\\d{1,2}) en direct)$/);
+ const m=img?.alt?.match(/^(?:Flux en direct du moniteur (\d{1,2})|Moniteur (\d{1,2}) en direct)$/);
  const n=Number(m?.[1]??m?.[2]);return n>=1&&n<=18?n:null;
 }
 function imagePour(ev){
@@ -258,7 +258,7 @@ function coordonneesImage(img,ev,r){
    const contain=Math.min(r.width/nw,r.height/nh);
    const scale=fit==='contain'?contain:fit==='cover'?Math.max(r.width/nw,r.height/nh):fit==='scale-down'?Math.min(1,contain):1;
    const w=nw*scale,h=nh*scale;
-   const p=getComputedStyle(img).objectPosition.trim().split(/\\s+/);
+   const p=getComputedStyle(img).objectPosition.trim().split(/\s+/);
    const offset=(s,free,first)=>{
     if(s?.endsWith('%'))return free*Number(s.slice(0,-1))/100;
     if(s==='left'||s==='top')return 0;
@@ -342,7 +342,7 @@ function point(ev,pressed,edge){
 }
 document.addEventListener('pointerdown',e=>{
  const s=surfacePour(e),z=zone();
- if(deconnexion||!active||!s||!z||e.button!==0||e.target.closest('button'))return;
+ if(deconnexion||!active||!s||!z||e.button!==0||(s.type==='zone'&&e.target.closest('button')))return;
  const n=s.ecran;if(n===null)return;
  const taken=new Set([...slots.values()].map(x=>x.i));
  const prefere=nChoisi-1;
