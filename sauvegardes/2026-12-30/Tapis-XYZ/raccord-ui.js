@@ -213,13 +213,70 @@ function montrerRepere(ecran,p){
  clearTimeout(expiration);expiration=setTimeout(effacerRepere,1200);
 }
 function ecranCourant(){
- const m=zone()?.innerText?.match(/Moniteur\s*(\d{1,2})\b/i);
+ const m=zone()?.innerText?.match(/Moniteur\\s*(\\d{1,2})\\b/i);
  const n=Number(m?.[1]);return n>=1&&n<=18?n:null;
+}
+function numeroImage(img){
+ const m=img?.alt?.match(/^(?:Flux en direct du moniteur (\\d{1,2})|Moniteur (\\d{1,2}) en direct)$/);
+ const n=Number(m?.[1]??m?.[2]);return n>=1&&n<=18?n:null;
+}
+function imagePour(ev){
+ const x=ev.clientX,y=ev.clientY;
+ if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+ const dans=(img)=>{
+  const ecran=numeroImage(img);
+  if(ecran===null)return null;
+  const r=img.getBoundingClientRect();
+  return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom
+   ?{type:'image',element:img,ecran}:null;
+ };
+ const cible=ev.target instanceof Element?ev.target.closest('img[alt]'):null;
+ const direct=cible&&dans(cible);
+ if(direct)return direct;
+ for(const img of document.querySelectorAll('img[alt]')){
+  if(img===cible)continue;
+  const trouve=dans(img);if(trouve)return trouve;
+ }
+ return null;
+}
+function surfacePour(ev){
+ const image=imagePour(ev);
+ if(image)return image;
+ const z=zone();
+ if(z?.contains(ev.target)){
+  const ecran=ecranCourant();
+  if(ecran!==null)return{type:'zone',element:z,ecran};
+ }
+ return null;
+}
+function coordonneesImage(img,ev,r){
+ let x=ev.clientX-r.left,y=ev.clientY-r.top;
+ const nw=img.naturalWidth,nh=img.naturalHeight;
+ if(nw>0&&nh>0){
+  const fit=getComputedStyle(img).objectFit||'fill';
+  if(['contain','cover','scale-down','none'].includes(fit)){
+   const contain=Math.min(r.width/nw,r.height/nh);
+   const scale=fit==='contain'?contain:fit==='cover'?Math.max(r.width/nw,r.height/nh):fit==='scale-down'?Math.min(1,contain):1;
+   const w=nw*scale,h=nh*scale;
+   const p=getComputedStyle(img).objectPosition.trim().split(/\\s+/);
+   const offset=(s,free,first)=>{
+    if(s?.endsWith('%'))return free*Number(s.slice(0,-1))/100;
+    if(s==='left'||s==='top')return 0;
+    if(s==='right'||s==='bottom')return free;
+    return free/2;
+   };
+   const ox=offset(p[0],r.width-w,true),oy=offset(p[1]??'50%',r.height-h,false);
+   x-=ox;y-=oy;
+   if((fit==='contain'||fit==='scale-down'||fit==='none')&&(x<0||y<0||x>w||y>h))return null;
+   return{x:x/w,y:y/h};
+  }
+ }
+ return{x:x/r.width,y:y/r.height};
 }
 const paletteObs=new MutationObserver(()=>{
  installerPalette();
  if(moniteurAffiche!==null&&ecranCourant()!==moniteurAffiche)effacerRepere();
- if(slots.size&&[...slots.values()].some(s=>s.ecran!==ecranCourant())){
+ if(slots.size&&[...slots.values()].some(s=>s.type==='zone'&&s.ecran!==ecranCourant())){
   bridge.couper();slots.clear();pressions.clear();
  }
 });
@@ -267,42 +324,50 @@ function annulerMouvement(){
  attente=null;
 }
 function point(ev,pressed,edge){
- const z=zone(),slot=slots.get(ev.pointerId),n=ecranCourant();
- if(deconnexion||!slot)return;
- if(!z||!n||slot.ecran!==n){
+ const z=zone(),slot=slots.get(ev.pointerId);
+ if(deconnexion||!slot||!z)return;
+ const n=slot.type==='image'?slot.ecran:ecranCourant();
+ if(!n||(slot.type==='zone'&&slot.ecran!==n)){
   bridge.couper();slots.clear();pressions.clear();effacerRepere();return;
  }
- const i=slot.i;
- const r=z.getBoundingClientRect();if(!r.width||!r.height)return;
+ const el=slot.type==='image'&&slot.element?.isConnected?slot.element:z;
+ const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
  bridge.vise(n);
- const {x,y}=coordonnees(z,ev,r);
+ const xy=slot.type==='image'?coordonneesImage(el,ev,r):coordonnees(z,ev,r);
+ if(!xy)return;
+ const i=slot.i;
  const pression=ev.pointerType==='mouse'?0:ev.pressure>0?ev.pressure*2-1:pressions.get(ev.pointerId)??0;
  if(pressed)pressions.set(ev.pointerId,pression);
- bridge.pointeur(i,x,y,pression,pressed,edge,profil.lire(i+1).color);
+ bridge.pointeur(i,xy.x,xy.y,pression,pressed,edge,profil.lire(i+1).color);
 }
 document.addEventListener('pointerdown',e=>{
- const z=zone();
- if(deconnexion||!active||!z||!z.contains(e.target)||e.button!==0||e.target.closest('button'))return;
- const n=ecranCourant();if(n===null)return;
- const taken=new Set([...slots.values()].map(s=>s.i));const i=[nChoisi-1,...Array.from({length:10},(_,j)=>j)].find(j=>!taken.has(j));
+ const s=surfacePour(e),z=zone();
+ if(deconnexion||!active||!s||!z||e.button!==0||e.target.closest('button'))return;
+ const n=s.ecran;if(n===null)return;
+ const taken=new Set([...slots.values()].map(x=>x.i));
+ const prefere=nChoisi-1;
+ const i=e.pointerType==='mouse'
+  ?(taken.has(prefere)?undefined:prefere)
+  :[prefere,...Array.from({length:10},(_,j)=>j)].find(j=>!taken.has(j));
  if(i===undefined)return;
- annulerMouvement();slots.set(e.pointerId,{i,ecran:n});try{z.setPointerCapture(e.pointerId)}catch{}
+ annulerMouvement();slots.set(e.pointerId,{i,ecran:n,type:s.type,element:s.element});
+ try{z.setPointerCapture(e.pointerId)}catch{}
  point(e,true,true);
 },{capture:true});
 function mouvement(e){
  if(slots.has(e.pointerId)){point(e,true,false);return;}
- const z=zone(),n=ecranCourant();
- if(deconnexion||!active||e.pointerType!=='mouse'||e.buttons||!z?.contains(e.target)||!n||slots.size)return;
- const r=z.getBoundingClientRect();if(!r.width||!r.height)return;
- const {x,y}=coordonnees(z,e,r);
- bridge.vise(n);bridge.pointeur(nChoisi-1,x,y,0,false,false,profil.lire(nChoisi).color);
+ const s=surfacePour(e);
+ if(deconnexion||!active||e.pointerType!=='mouse'||e.buttons||!s||slots.size)return;
+ const r=s.element.getBoundingClientRect();if(!r.width||!r.height)return;
+ const xy=s.type==='image'?coordonneesImage(s.element,e,r):coordonnees(s.element,e,r);
+ if(!xy)return;
+ bridge.vise(s.ecran);
+ bridge.pointeur(nChoisi-1,xy.x,xy.y,0,false,false,profil.lire(nChoisi).color);
 }
 document.addEventListener('pointermove',e=>{
  if(!active||deconnexion)return;
- if(e.pointerType!=='mouse'){mouvement(e);return;}
- if(!slots.has(e.pointerId)&&!zone()?.contains(e.target))return;
+ if(!slots.has(e.pointerId)&&!surfacePour(e))return;
  annulerMouvement();
- // Lire le moniteur et le repère ensemble après le déplacement du Tapis.
  attente=requestAnimationFrame(()=>{attente=null;if(active&&!deconnexion)mouvement(e);});
 },true);
 function relache(e){
